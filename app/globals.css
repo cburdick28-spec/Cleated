@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #10264a;
+  --color-deep: #0a1a35;
+  --color-chalk: #f5f6f1;
+  --color-buoy: #e5432b;
+  --color-turf: #1e7a4f;
+  --color-gold: #f0b429;
+  --color-fog: #dfe4e2;
+  --color-slate: #5b6878;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-chalk);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-buoy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Display type: heavy condensed italic, like the numbers on a kit. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Buttons are slanted to match the type. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transform: skewX(-8deg);
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
+  cursor: pointer;
+}
+.btn > * {
+  transform: skewX(8deg);
+}
+.btn:active {
+  transform: skewX(-8deg) translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-buoy);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #c93520;
+}
+.btn-dark {
+  background: var(--color-navy);
+  color: var(--color-chalk);
+}
+.btn-dark:hover:not(:disabled) {
+  background: var(--color-deep);
+}
+.btn-ghost {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-navy);
+  color: var(--color-chalk);
+}
+
+/* Chalk pitch markings behind the hero. */
+.pitch-lines {
+  background-image:
+    radial-gradient(circle at 82% 46%, transparent 0 168px, rgba(16, 38, 74, 0.09) 168px 171px, transparent 171px),
+    linear-gradient(to right, transparent calc(82% - 1.5px), rgba(16, 38, 74, 0.09) calc(82% - 1.5px) calc(82% + 1.5px), transparent calc(82% + 1.5px));
+}
+
+.field {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--color-fog);
+  padding: 0.6rem 0.8rem;
+  color: var(--color-navy);
+}
+.field:focus-visible {
+  outline-offset: 0;
+  border-color: var(--color-navy);
+}
+
+@keyframes cleat-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cleat-in {
+  animation: cleat-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cleat-in {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
