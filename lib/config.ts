@@ -6,7 +6,7 @@
 
 export const BUSINESS = {
   name: "Cleated New England",
-  email: "orders@cleatedne.example", // TODO: swap in the real contact email
+  email: "connorburdick@gmail.com",
   turnaround: "2 to 3 weeks",
   rushTurnaround: "7 days",
   states: [
