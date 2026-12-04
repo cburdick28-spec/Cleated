@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/store";
+import LogoMark from "./LogoMark";
 
 const NAV = [
   { href: "/customize", label: "Customize" },
@@ -18,9 +19,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b-2 border-navy bg-chalk">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3">
-        <Link href="/" className="flex items-baseline gap-2" aria-label="Cleated New England, home">
-          <span className="display text-4xl">Cleated</span>
-          <span className="heading text-lg text-buoy">New England</span>
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Cleated New England, home">
+          <LogoMark className="h-11 w-11 shrink-0" />
+          <span className="flex flex-col">
+            <span className="display text-4xl leading-[0.8]">Cleated</span>
+            <span className="heading text-sm tracking-wide text-buoy">New England</span>
+          </span>
         </Link>
         <nav aria-label="Main" className="order-3 flex w-full gap-6 sm:order-none sm:ml-auto sm:w-auto">
           {NAV.map((item) => {

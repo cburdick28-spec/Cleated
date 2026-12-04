@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { BUSINESS } from "@/lib/config";
+import LogoMark from "./LogoMark";
 
 export default function Footer() {
   return (
     <footer className="mt-24 bg-navy text-chalk">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="display text-5xl">Cleated</p>
+          <p className="flex items-center gap-3"><LogoMark className="h-14 w-14" shape="#F5F6F1" letter="#10264A" /><span className="display text-5xl">Cleated</span></p>
           <p className="mt-3 max-w-sm text-chalk/80">
             Custom soccer cleats for players and teams in {BUSINESS.states.slice(0, -1).join(", ")} and {BUSINESS.states.at(-1)}.
           </p>
