@@ -91,7 +91,7 @@ export const SIZES = ["4", "4.5", "5", "5.5", "6", "6.5", "7", "7.5", "8", "8.5"
 
 export const ADDONS = {
   nameNumber: { label: "Name and number", price: 12 },
-  artwork: { label: "Custom artwork (crest, flag, pattern)", price: 40 },
+  artwork: { label: "Custom artwork (crest, flag, pattern)", price: 50 },
   rush: { label: `Rush order (${BUSINESS.rushTurnaround})`, price: 35 },
 };
 
