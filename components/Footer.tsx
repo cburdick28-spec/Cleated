@@ -25,6 +25,9 @@ export default function Footer() {
           <ul className="mt-3 space-y-1.5">
             <li><Link className="hover:underline" href="/about#faq">Questions and answers</Link></li>
             <li><Link className="hover:underline" href="/about#area">Where we deliver</Link></li>
+            <li><Link className="hover:underline" href="/send-in">Sending in your pair</Link></li>
+            <li><Link className="hover:underline" href="/sizing">Size guide</Link></li>
+            <li><Link className="hover:underline" href="/returns">Refunds and returns</Link></li>
             <li><a className="hover:underline" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
           </ul>
         </div>

@@ -42,6 +42,51 @@ export const GROUNDS = [
 ] as const;
 export type GroundId = (typeof GROUNDS)[number]["id"];
 
+// How "Send in your pair" works. We do not publish a street address:
+// the drop-off address or meetup spot goes out by email after an order.
+export const SEND_IN_STEPS = [
+  { title: "Order online", body: "Design your pair, choose Send in your pair and check out. Tell us the brand and model you are sending." },
+  { title: "Get your drop-off details", body: "Within a day we email you the mailing address, or a time and place to hand them over in person." },
+  { title: "Pack and send", body: "Ship them to us or bring them to the meetup. We email you when they arrive and again before we start painting." },
+  { title: "Get them back", body: "Your customized pair comes back the same way you chose at checkout, by local meetup or flat-rate shipping." },
+];
+
+export const SEND_IN_CHECKLIST = [
+  "Both boots, cleaned and fully dry, with no caked mud in the studs",
+  "A note with your name and order number inside the box",
+  "Laces in or out, your call. Leave insoles out if they are custom",
+  "Uppers with no cracks, peeling or deep tears (we check and email you if we spot any)",
+];
+
+export const SEND_IN_PACKING = [
+  "Stuff each boot with paper so the toe keeps its shape",
+  "Put each boot in its own bag, then use a sturdy box, not a mailer envelope",
+  "Use a tracked service and keep the receipt until your pair is back",
+];
+
+// US men's to UK and EU, based on common Nike men's boot sizing.
+// Brands vary by up to half a size, so the guide says to check the brand's chart too.
+export const SIZE_CHART: { us: string; uk: string; eu: string }[] = [
+  { us: "4", uk: "3.5", eu: "36" },
+  { us: "4.5", uk: "4", eu: "36.5" },
+  { us: "5", uk: "4.5", eu: "37.5" },
+  { us: "5.5", uk: "5", eu: "38" },
+  { us: "6", uk: "5.5", eu: "38.5" },
+  { us: "6.5", uk: "6", eu: "39" },
+  { us: "7", uk: "6", eu: "40" },
+  { us: "7.5", uk: "6.5", eu: "40.5" },
+  { us: "8", uk: "7", eu: "41" },
+  { us: "8.5", uk: "7.5", eu: "42" },
+  { us: "9", uk: "8", eu: "42.5" },
+  { us: "9.5", uk: "8.5", eu: "43" },
+  { us: "10", uk: "9", eu: "44" },
+  { us: "10.5", uk: "9.5", eu: "44.5" },
+  { us: "11", uk: "10", eu: "45" },
+  { us: "11.5", uk: "10.5", eu: "45.5" },
+  { us: "12", uk: "11", eu: "46" },
+  { us: "13", uk: "12", eu: "47.5" },
+];
+
 export const SIZES = ["4", "4.5", "5", "5.5", "6", "6.5", "7", "7.5", "8", "8.5", "9", "9.5", "10", "10.5", "11", "11.5", "12", "13"];
 
 export const ADDONS = {

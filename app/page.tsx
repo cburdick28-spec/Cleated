@@ -1,7 +1,7 @@
 import Link from "next/link";
 import HeroCleat from "@/components/HeroCleat";
 import DesignCard from "@/components/DesignCard";
-import { BOOT_TIERS, BUSINESS, DESIGNS, SEND_IN_PRICE, TEAM_DISCOUNTS } from "@/lib/config";
+import { ADDONS, BOOT_TIERS, BUSINESS, DESIGNS, SEND_IN_PRICE, SHIPPING, TEAM_DISCOUNTS } from "@/lib/config";
 import { money } from "@/lib/pricing";
 
 const STEPS = [
@@ -56,6 +56,10 @@ export default function Home() {
               </p>
               <p className="display mt-6 text-6xl">{money(SEND_IN_PRICE)}</p>
               <p className="text-chalk/70">per pair, before add-ons</p>
+              <p className="mt-4 text-chalk/85">
+                Order online, then mail them in or hand them over at a local meetup. We email the drop-off details after you order.
+              </p>
+              <Link href="/send-in" className="mt-3 inline-block font-semibold text-gold underline decoration-2 underline-offset-4">How sending in works</Link>
             </div>
             <div className="border-2 border-chalk/40 p-7">
               <h3 className="heading text-4xl text-gold">We supply the boot</h3>
@@ -64,10 +68,63 @@ export default function Home() {
               </p>
               <p className="display mt-6 text-6xl">From {money(BOOT_TIERS[0].price)}</p>
               <p className="text-chalk/70">boot and custom work included</p>
+              <p className="mt-4 text-chalk/85">Not sure of your size in US, UK or EU?</p>
+              <Link href="/sizing" className="mt-3 inline-block font-semibold text-gold underline decoration-2 underline-offset-4">Check the size guide</Link>
             </div>
           </div>
-          <Link href="/customize" className="btn btn-primary mt-10"><span>Start designing</span></Link>
         </div>
+      </section>
+
+      <section id="pricing" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-20">
+        <h2 className="display text-5xl md:text-6xl">Prices, no surprises</h2>
+        <p className="mt-4 max-w-2xl text-xl text-slate">
+          Pick a base, add what you want, and the designer shows your total as you go.
+        </p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <div className="border-2 border-navy bg-white">
+            <h3 className="heading border-b-2 border-navy px-5 py-3 text-2xl">Base price per pair</h3>
+            <ul className="divide-y-2 divide-fog">
+              <li className="flex items-baseline justify-between gap-4 px-5 py-3">
+                <span><span className="font-semibold">Send in your pair</span><span className="block text-sm text-slate">Your boots, our paint job</span></span>
+                <span className="display text-3xl">{money(SEND_IN_PRICE)}</span>
+              </li>
+              {BOOT_TIERS.map((t) => (
+                <li key={t.id} className="flex items-baseline justify-between gap-4 px-5 py-3">
+                  <span><span className="font-semibold">{t.name} boot, customized</span><span className="block text-sm text-slate">{t.blurb}</span></span>
+                  <span className="display text-3xl">{money(t.price)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-6">
+            <div className="border-2 border-navy bg-white">
+              <h3 className="heading border-b-2 border-navy px-5 py-3 text-2xl">Add-ons</h3>
+              <ul className="divide-y-2 divide-fog">
+                {Object.values(ADDONS).map((a) => (
+                  <li key={a.label} className="flex items-baseline justify-between gap-4 px-5 py-3">
+                    <span className="font-semibold">{a.label}</span>
+                    <span className="display text-2xl">+{money(a.price)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="border-2 border-navy bg-white">
+              <h3 className="heading border-b-2 border-navy px-5 py-3 text-2xl">Getting them to you</h3>
+              <ul className="divide-y-2 divide-fog">
+                {Object.values(SHIPPING).map((s) => (
+                  <li key={s.label} className="flex items-baseline justify-between gap-4 px-5 py-3">
+                    <span className="font-semibold">{s.label}</span>
+                    <span className="display text-2xl">{s.price === 0 ? "Free" : money(s.price)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p className="mt-6 text-slate">
+          Example: send in your pair with your name and number for {money(SEND_IN_PRICE + ADDONS.nameNumber.price)}. Team orders of {lowestTeam.minPairs}+ pairs save {lowestTeam.percent}% on everything.
+        </p>
+        <Link href="/customize" className="btn btn-primary mt-8"><span>Start designing</span></Link>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">

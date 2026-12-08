@@ -31,7 +31,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   );
 }
 
-export default function Customizer({ presetId }: { presetId?: string }) {
+export default function Customizer({ presetId, startNumber = "" }: { presetId?: string; startNumber?: string }) {
   const preset = DESIGNS.find((d) => d.id === presetId);
   const [mode, setMode] = useState<Mode>("supplied");
   const [tier, setTier] = useState<TierId>("pro");
@@ -41,7 +41,7 @@ export default function Customizer({ presetId }: { presetId?: string }) {
   const [colors, setColors] = useState<CleatColors>(preset?.colors ?? DEFAULT_COLORS);
   const [part, setPart] = useState<keyof CleatColors>("upper");
   const [name, setName] = useState("");
-  const [number, setNumber] = useState("");
+  const [number, setNumber] = useState(startNumber);
   const [artwork, setArtwork] = useState(false);
   const [rush, setRush] = useState(false);
   const [notes, setNotes] = useState("");
@@ -165,16 +165,24 @@ export default function Customizer({ presetId }: { presetId?: string }) {
                 ))}
               </div>
             ) : (
+              <>
               <label className="mt-4 block font-medium">
                 Which boot are you sending?
                 <input id="boot-model" className="field mt-1" value={bootModel} onChange={(e) => setBootModel(e.target.value)} placeholder="Brand and model" maxLength={60} />
               </label>
+              <p className="mt-2 text-sm text-slate">
+                After checkout we email you where to send them or where to meet. <Link href="/send-in" className="font-semibold underline decoration-buoy decoration-2 underline-offset-4">How sending in works</Link>
+              </p>
+              </>
             )}
           </Step>
 
           <Step n={2} title="Size and surface">
             <div id="size-step">
-              <p className="font-medium" id="size-label">US size{size && `: ${size}`}</p>
+              <p className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-medium" id="size-label">US size{size && `: ${size}`}</span>
+                <Link href="/sizing" target="_blank" className="text-sm font-semibold underline decoration-buoy decoration-2 underline-offset-4">Size guide (US, UK, EU)</Link>
+              </p>
               <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="size-label">
                 {SIZES.map((s) => (
                   <button key={s} type="button" aria-pressed={size === s} onClick={() => { setSize(s); setError(""); }}

@@ -10,7 +10,7 @@ const FAQ = [
   { q: "Can I send in boots I have already worn?", a: `Yes. Clean them first and make sure the upper is not cracked or peeling. Sending in your own pair costs ${money(SEND_IN_PRICE)} before add-ons.` },
   { q: "Will the design hold up in a real game?", a: "Each pair is prepped, painted with flexible leather and synthetic paint, and sealed. Normal scuffs happen, like on any boot, so we include care steps with every order." },
   { q: "How do I get my boots?", a: `${SHIPPING.meetup.label} is free and arranged by email. ${SHIPPING.ship.label} is a flat ${money(SHIPPING.ship.price)} anywhere we deliver.` },
-  { q: "Can I return a custom pair?", a: "Custom pairs are made to order, so we cannot take returns. If we get your design wrong, we fix it for free." },
+  { q: "Can I return a custom pair?", a: "You can cancel for a full refund until we start painting. After that, custom pairs are made to order, so we cannot take them back, but if we get your design wrong, we fix it for free. The refunds and returns page has the details." },
   { q: "Do you take orders from outside the Northeast?", a: "Not right now. Staying local keeps delivery fast and lets us meet customers in person." },
 ];
 
