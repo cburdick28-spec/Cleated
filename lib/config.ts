@@ -26,12 +26,12 @@ export const PAYMENTS_LIVE = false;
 
 export type Mode = "send-in" | "supplied";
 
-export const SEND_IN_PRICE = 60;
+export const SEND_IN_PRICE = 95;
 
 export const BOOT_TIERS = [
   { id: "club", name: "Club", price: 180, blurb: "Solid synthetic boot for training and weekend games." },
   { id: "pro", name: "Pro", price: 240, blurb: "Lighter upper and a snappier plate for varsity and club play." },
-  { id: "elite", name: "Elite", price: 310, blurb: "Top-shelf boot, the same tier the pros lace up." },
+  { id: "elite", name: "Elite", price: 375, blurb: "Top-shelf boot, the same tier the pros lace up." },
 ] as const;
 export type TierId = (typeof BOOT_TIERS)[number]["id"];
 
