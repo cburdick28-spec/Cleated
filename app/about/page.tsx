@@ -5,6 +5,13 @@ import { money } from "@/lib/pricing";
 
 export const metadata: Metadata = { title: "About" };
 
+const VALUES = [
+  { name: "One of one", body: "Every pair is designed by the player who wears it." },
+  { name: "Local first", body: "We only serve the Northeast, so delivery is fast and often in person." },
+  { name: "Built to play", body: "Prepped, painted and sealed for real games. If we get a design wrong, we fix it free." },
+  { name: "Team spirit", body: "Team pricing so a whole squad can wear one look." },
+];
+
 const FAQ = [
   { q: "How long does an order take?", a: `Most pairs are ready in ${BUSINESS.turnaround}. A rush order takes ${BUSINESS.rushTurnaround} and costs ${money(ADDONS.rush.price)} extra.` },
   { q: "Can I send in boots I have already worn?", a: `Yes. Clean them first and make sure the upper is not cracked or peeling. Sending in your own pair costs ${money(SEND_IN_PRICE)} before add-ons.` },
@@ -33,6 +40,18 @@ export default function About() {
           <a href={`mailto:${BUSINESS.email}`} className="mt-3 block break-all font-semibold underline decoration-buoy decoration-2 underline-offset-4">{BUSINESS.email}</a>
         </div>
       </div>
+
+      <section className="mt-16">
+        <h2 className="display text-5xl">What we stand for</h2>
+        <ul className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {VALUES.map((v) => (
+            <li key={v.name} className="border-t-[6px] border-navy pt-4">
+              <h3 className="heading text-3xl text-buoy">{v.name}</h3>
+              <p className="mt-2 text-slate">{v.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section id="area" className="mt-16 scroll-mt-28">
         <h2 className="display text-5xl">Where we deliver</h2>
