@@ -29,7 +29,7 @@ export default function About() {
         </div>
       </div>
 
-      <section id="mission" className="mt-16 scroll-mt-28 grid gap-6 md:grid-cols-2">
+      <section id="mission" className="mt-16 scroll-mt-36 grid gap-6 md:grid-cols-2">
         <div className="bg-navy p-7 text-chalk md:p-9">
           <h2 className="heading text-3xl text-gold">Our mission</h2>
           <p className="mt-3 text-xl">{MISSION}</p>
@@ -52,7 +52,7 @@ export default function About() {
         </ul>
       </section>
 
-      <section id="area" className="mt-16 scroll-mt-28">
+      <section id="area" className="mt-16 scroll-mt-36">
         <h2 className="display text-5xl">Where we deliver</h2>
         <ul className="mt-6 flex flex-wrap gap-3">
           {BUSINESS.states.map((s) => (
@@ -61,7 +61,7 @@ export default function About() {
         </ul>
       </section>
 
-      <section id="faq" className="mt-16 scroll-mt-28">
+      <section id="faq" className="mt-16 scroll-mt-36">
         <h2 className="display text-5xl">Questions and answers</h2>
         <div className="mt-6 max-w-3xl divide-y-2 divide-fog border-y-2 border-navy">
           {FAQ.map((item) => (
