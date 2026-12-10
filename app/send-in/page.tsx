@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import { BUSINESS, SEND_IN_CHECKLIST, SEND_IN_PACKING, SEND_IN_PRICE, SEND_IN_STEPS, SHIPPING } from "@/lib/config";
 import { money } from "@/lib/pricing";
@@ -7,13 +8,12 @@ export const metadata: Metadata = { title: "Send in your pair" };
 
 export default function SendIn() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <h1 className="display text-6xl md:text-7xl">Send in your pair</h1>
-      <p className="mt-4 max-w-2xl text-xl text-slate">
-        Keep the boots that already fit. You send them to us, we paint and seal your design, and they come back looking like nobody else&apos;s. {money(SEND_IN_PRICE)} per pair before add-ons.
-      </p>
-
-      <ol className="mt-12 grid gap-8 md:grid-cols-4">
+    <>
+    <PageHero title="Send in your pair">
+      <p>Keep the boots that already fit. You send them to us, we paint and seal your design, and they come back looking like nobody else&apos;s. {money(SEND_IN_PRICE)} per pair before add-ons.</p>
+    </PageHero>
+    <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+      <ol className="grid gap-8 md:grid-cols-4">
         {SEND_IN_STEPS.map((step, i) => (
           <li key={step.title} className="border-t-[6px] border-navy pt-4">
             <p className="display text-5xl text-buoy" aria-hidden="true">{i + 1}</p>
@@ -65,5 +65,6 @@ export default function SendIn() {
         <Link href="/returns" className="btn btn-ghost"><span>Refunds and returns</span></Link>
       </div>
     </div>
+    </>
   );
 }

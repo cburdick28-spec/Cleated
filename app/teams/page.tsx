@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import Cleat from "@/components/Cleat";
 import TeamCalculator from "@/components/TeamCalculator";
@@ -16,13 +17,12 @@ const SQUAD = [
 export default function Teams() {
   const design = DESIGNS.find((d) => d.id === "pitch")!;
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <h1 className="display text-6xl md:text-7xl">Team orders</h1>
-      <p className="mt-4 max-w-2xl text-xl text-slate">
-        One design for the whole squad, with each player&apos;s own name, number and size. Built for club, high school and town teams.
-      </p>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+    <>
+    <PageHero title="Team orders">
+      <p>One design for the whole squad, with each player&apos;s own name, number and size. Built for club, high school and town teams.</p>
+    </PageHero>
+    <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+      <div className="grid gap-4 sm:grid-cols-3">
         {SQUAD.map((p) => (
           <div key={p.name} className="border-2 border-navy bg-white p-3">
             <Cleat colors={design.colors} name={p.name} number={p.number} className="w-full" title={`Team design for ${p.name}, number ${p.number}`} />
@@ -51,5 +51,6 @@ export default function Teams() {
 
       <Link href={`/customize?preset=${design.id}`} className="btn btn-primary mt-10"><span>Design the team boot</span></Link>
     </div>
+    </>
   );
 }

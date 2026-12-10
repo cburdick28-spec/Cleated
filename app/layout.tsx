@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource/barlow/400.css";
 import "@fontsource/barlow/500.css";
 import "@fontsource/barlow/600.css";
@@ -9,13 +9,35 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DemoBanner from "@/components/DemoBanner";
 
+const description =
+  "Custom soccer cleats, designed by you and hand-finished in New England. Serving players and teams across New England, New York and New Jersey.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cleated.vercel.app"),
+  applicationName: "Cleated New England",
   title: {
     default: "Cleated New England | Custom soccer cleats",
     template: "%s | Cleated New England",
   },
-  description:
-    "Custom soccer cleats, designed by you and hand-finished in New England. Serving players and teams across New England, New York and New Jersey.",
+  description,
+  keywords: ["custom soccer cleats", "custom football boots", "painted cleats", "team cleats", "New England soccer"],
+  openGraph: {
+    type: "website",
+    siteName: "Cleated New England",
+    title: "Cleated New England | Custom soccer cleats",
+    description,
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cleated New England | Custom soccer cleats",
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#10264A",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

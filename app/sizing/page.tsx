@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import { BUSINESS, SIZE_CHART } from "@/lib/config";
 
@@ -15,13 +16,12 @@ const TIPS = [
 
 export default function Sizing() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <h1 className="display text-6xl md:text-7xl">Size guide</h1>
-      <p className="mt-4 max-w-2xl text-xl text-slate">
-        We order supplied boots in US men&apos;s sizes. Use the chart to convert from UK or EU, then check the fit tips. Sending in your own pair? You can skip this.
-      </p>
-
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+    <>
+    <PageHero title="Size guide">
+      <p>We order supplied boots in US men&apos;s sizes. Use the chart to convert from UK or EU, then check the fit tips. Sending in your own pair? You can skip this.</p>
+    </PageHero>
+    <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <div className="overflow-x-auto border-2 border-navy bg-white">
             <table className="w-full text-left">
@@ -67,5 +67,6 @@ export default function Sizing() {
 
       <Link href="/customize" className="btn btn-primary mt-12"><span>Design your pair</span></Link>
     </div>
+    </>
   );
 }

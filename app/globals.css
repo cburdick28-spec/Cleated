@@ -143,3 +143,91 @@ body {
     transition: none;
   }
 }
+
+/* ── Brand layer: night-match stage, polished chrome ───────── */
+
+/* Floodlit pitch behind the hero boot. */
+.stage {
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 18%, rgba(255, 255, 255, 0.13), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 18% 0%, rgba(240, 180, 41, 0.1), transparent 70%),
+    linear-gradient(180deg, #0a1a35 0%, #10264a 62%, #123a3a 100%);
+}
+.stage-turf {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 60px, transparent 60px 120px),
+    linear-gradient(180deg, #1e7a4f, #145c3b);
+}
+/* Chalk center circle and halfway line, sitting on the turf. */
+.stage-chalk {
+  background-image:
+    radial-gradient(ellipse 230px 46px at 70% 0%, transparent 0 calc(100% - 3px), rgba(245, 246, 241, 0.55) calc(100% - 3px) 100%, transparent 100%),
+    linear-gradient(to right, transparent calc(70% - 1.5px), rgba(245, 246, 241, 0.55) calc(70% - 1.5px) calc(70% + 1.5px), transparent calc(70% + 1.5px));
+}
+
+/* The giant heel number ghosted behind the boot. */
+.ghost-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(245, 246, 241, 0.22);
+  user-select: none;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Underlined text link used across the site. */
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-buoy);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.panel {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--color-navy);
+}
+
+@keyframes number-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) skewX(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.number-in {
+  animation: number-in 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-in {
+  animation: menu-in 0.18s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-in,
+  .menu-in {
+    animation: none;
+  }
+}

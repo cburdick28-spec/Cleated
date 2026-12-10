@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 import Link from "next/link";
 import { BUSINESS } from "@/lib/config";
 
@@ -33,13 +34,12 @@ const POLICY = [
 
 export default function Returns() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <h1 className="display text-6xl md:text-7xl">Refunds and returns</h1>
-      <p className="mt-4 max-w-2xl text-xl text-slate">
-        Custom work cannot be resold, so our policy is simple: we make it right when the mistake is ours, and you can cancel for free until the paint goes on.
-      </p>
-
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+    <>
+    <PageHero title="Refunds and returns">
+      <p>Custom work cannot be resold, so our policy is simple: we make it right when the mistake is ours, and you can cancel for free until the paint goes on.</p>
+    </PageHero>
+    <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
+      <div className="grid gap-6 md:grid-cols-2">
         {POLICY.map((item) => (
           <section key={item.title} className="border-2 border-navy bg-white p-6">
             <h2 className="heading text-3xl">{item.title}</h2>
@@ -59,5 +59,6 @@ export default function Returns() {
         Cleated New England is a student business project, so this policy is an example of how the business would run. Questions about sizing first? Read the <Link href="/sizing" className="font-semibold underline decoration-buoy decoration-2 underline-offset-4">size guide</Link>.
       </p>
     </div>
+    </>
   );
 }

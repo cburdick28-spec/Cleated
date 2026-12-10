@@ -1,31 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ADDONS, BUSINESS, SEND_IN_PRICE, SHIPPING } from "@/lib/config";
-import { money } from "@/lib/pricing";
+import PageHero from "@/components/PageHero";
+import { BUSINESS } from "@/lib/config";
+import { FAQ, MISSION, VALUES, VISION } from "@/lib/content";
 
 export const metadata: Metadata = { title: "About" };
 
-const VALUES = [
-  { name: "One of one", body: "Every pair is designed by the player who wears it." },
-  { name: "Local first", body: "We only serve the Northeast, so delivery is fast and often in person." },
-  { name: "Built to play", body: "Prepped, painted and sealed for real games. If we get a design wrong, we fix it free." },
-  { name: "Team spirit", body: "Team pricing so a whole squad can wear one look." },
-];
-
-const FAQ = [
-  { q: "How long does an order take?", a: `Most pairs are ready in ${BUSINESS.turnaround}. A rush order takes ${BUSINESS.rushTurnaround} and costs ${money(ADDONS.rush.price)} extra.` },
-  { q: "Can I send in boots I have already worn?", a: `Yes. Clean them first and make sure the upper is not cracked or peeling. Sending in your own pair costs ${money(SEND_IN_PRICE)} before add-ons.` },
-  { q: "Will the design hold up in a real game?", a: "Each pair is prepped, painted with flexible leather and synthetic paint, and sealed. Normal scuffs happen, like on any boot, so we include care steps with every order." },
-  { q: "How do I get my boots?", a: `${SHIPPING.meetup.label} is free and arranged by email. ${SHIPPING.ship.label} is a flat ${money(SHIPPING.ship.price)} anywhere we deliver.` },
-  { q: "Can I return a custom pair?", a: "You can cancel for a full refund until we start painting. After that, custom pairs are made to order, so we cannot take them back, but if we get your design wrong, we fix it for free. The refunds and returns page has the details." },
-  { q: "Do you take orders from outside the Northeast?", a: "Not right now. Staying local keeps delivery fast and lets us meet customers in person." },
-];
-
 export default function About() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14">
-      <h1 className="display text-6xl md:text-7xl">About Cleated</h1>
-      <div className="mt-6 grid gap-10 md:grid-cols-[1.4fr_1fr]">
+    <>
+    <PageHero title="About Cleated">
+      <p>A custom cleat shop for players and teams in New England, New York and New Jersey.</p>
+    </PageHero>
+    <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
         <div className="max-w-2xl space-y-4 text-xl">
           <p>
             Every team in the league buys from the same few boot releases, so half the field ends up wearing the same pair. Cleated New England exists so your boots look like nobody else&apos;s.
@@ -34,12 +22,23 @@ export default function About() {
             You design the colorway, we do the work by hand, and because we only serve the Northeast, your pair gets to you fast. Often we hand it over in person.
           </p>
         </div>
-        <div className="self-start border-2 border-navy bg-white p-6">
+        <div className="panel self-start p-6">
           <h2 className="heading text-3xl">Get in touch</h2>
           <p className="mt-2 text-slate">Questions about an order, a team deal or an idea that does not fit the designer?</p>
           <a href={`mailto:${BUSINESS.email}`} className="mt-3 block break-all font-semibold underline decoration-buoy decoration-2 underline-offset-4">{BUSINESS.email}</a>
         </div>
       </div>
+
+      <section id="mission" className="mt-16 scroll-mt-28 grid gap-6 md:grid-cols-2">
+        <div className="bg-navy p-7 text-chalk md:p-9">
+          <h2 className="heading text-3xl text-gold">Our mission</h2>
+          <p className="mt-3 text-xl">{MISSION}</p>
+        </div>
+        <div className="panel p-7 md:p-9">
+          <h2 className="heading text-3xl text-buoy">Our vision</h2>
+          <p className="mt-3 text-xl">{VISION}</p>
+        </div>
+      </section>
 
       <section className="mt-16">
         <h2 className="display text-5xl">What we stand for</h2>
@@ -79,5 +78,6 @@ export default function About() {
 
       <Link href="/customize" className="btn btn-primary mt-12"><span>Design your pair</span></Link>
     </div>
+    </>
   );
 }
