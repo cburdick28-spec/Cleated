@@ -10,16 +10,16 @@ export default function About() {
   return (
     <>
     <PageHero title="About Cleated">
-      <p>A custom cleat shop for players and teams in New England, New York and New Jersey.</p>
+      <p>Boots that fit, then look like nobody else&apos;s. For players and teams in New England, New York and New Jersey.</p>
     </PageHero>
     <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
         <div className="max-w-2xl space-y-4 text-xl">
           <p>
-            Every team in the league buys from the same few boot releases, so half the field ends up wearing the same pair. Cleated New England exists so your boots look like nobody else&apos;s.
+            Most players put up with boots that are too narrow, too wide or full of blisters, because boots come in one shape and feet don&apos;t. Cleated New England starts with a 3D scan of your feet and matches you to the boot model and width that fit, so it is ready to play in from day one.
           </p>
           <p className="text-slate">
-            You design the colorway, we do the work by hand, and because we only serve the Northeast, your pair gets to you fast. Often we hand it over in person.
+            Then you design the colorway and we do the work by hand. We only serve the Northeast, so your pair gets to you fast. Often we hand it over in person.
           </p>
         </div>
         <div className="panel self-start p-6">

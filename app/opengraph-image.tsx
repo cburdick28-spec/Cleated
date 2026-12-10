@@ -43,10 +43,10 @@ export default async function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontFamily: "Barlow Condensed", fontSize: 112, lineHeight: 0.9, textTransform: "uppercase", maxWidth: 980 }}>
-            Nobody else on the pitch has your boots
+            Boots that fit from day one
           </div>
           <div style={{ fontSize: 34, marginTop: 24, color: "rgba(245,246,241,0.85)" }}>
-            Custom soccer cleats, designed by you and hand-finished in New England.
+            3D foot scan, matched boot, custom paint. Made in New England.
           </div>
         </div>
       </div>

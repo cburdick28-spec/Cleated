@@ -18,7 +18,7 @@ export default function Sizing() {
   return (
     <>
     <PageHero title="Size guide">
-      <p>We order supplied boots in US men&apos;s sizes. Use the chart to convert from UK or EU, then check the fit tips. Sending in your own pair? You can skip this.</p>
+      <p>For a supplied boot, your 3D foot scan sets the final size and width. Use this chart to pick your usual US men&apos;s size as a starting point. Sending in your own pair? You can skip this.</p>
     </PageHero>
     <div className="mx-auto max-w-6xl px-5 py-14 md:py-16">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">

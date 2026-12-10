@@ -145,7 +145,7 @@ export default function Customizer({ presetId, startNumber = "" }: { presetId?: 
             <div className="grid gap-3 sm:grid-cols-2">
               <Choice selected={mode === "supplied"} onClick={() => setMode("supplied")}>
                 <span className="heading block text-2xl">We supply the boot</span>
-                <span className="mt-1 block text-sm opacity-80">Brand-new boot, customized. From {money(BOOT_TIERS[0].price)}.</span>
+                <span className="mt-1 block text-sm opacity-80">Brand-new boot matched to your foot scan, then customized. From {money(BOOT_TIERS[0].price)}.</span>
               </Choice>
               <Choice selected={mode === "send-in"} onClick={() => setMode("send-in")}>
                 <span className="heading block text-2xl">Send in your pair</span>

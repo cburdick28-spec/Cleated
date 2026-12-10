@@ -45,7 +45,7 @@ export default function Footer() {
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-chalk/75">
-            Custom soccer cleats, designed by the player and finished by hand for teams across the Northeast.
+            Soccer boots matched to your feet from a 3D scan, then customized by hand for players and teams across the Northeast.
           </p>
           <p className="mt-6 font-medium">Questions or a team idea?</p>
           <a href={`mailto:${BUSINESS.email}`} className="break-all text-gold underline decoration-2 underline-offset-4 hover:text-chalk">{BUSINESS.email}</a>

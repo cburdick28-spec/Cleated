@@ -225,9 +225,28 @@ body {
   animation: menu-in 0.18s ease-out both;
 }
 
+/* The gold bar that sweeps down the foot in the hero scan. */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(0);
+  }
+  70%,
+  100% {
+    transform: translateY(530px);
+  }
+}
+.scan-beam {
+  animation: scan-sweep 3.6s cubic-bezier(0.45, 0, 0.35, 1) 0.4s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .number-in,
   .menu-in {
     animation: none;
+  }
+  /* Park the bar mid-foot instead of moving it. */
+  .scan-beam {
+    animation: none;
+    transform: translateY(260px);
   }
 }

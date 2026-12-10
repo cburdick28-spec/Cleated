@@ -1,22 +1,38 @@
 import Link from "next/link";
 import Cleat from "@/components/Cleat";
 import HeroCleat from "@/components/HeroCleat";
+import FootScan from "@/components/FootScan";
 import DesignCard from "@/components/DesignCard";
 import { ADDONS, BOOT_TIERS, BUSINESS, DESIGNS, SEND_IN_PRICE, SHIPPING, TEAM_DISCOUNTS } from "@/lib/config";
 import { FAQ, MISSION } from "@/lib/content";
 import { money } from "@/lib/pricing";
 
-const STEPS = [
-  { title: "Design it", body: "Pick every color, add your name and number, and watch the boot change as you go." },
+// The problems Cleated exists to fix. No statistics: these are the everyday complaints.
+const PROBLEMS = [
+  { title: "Too narrow", body: "Pinched toes and numb feet by the second half." },
+  { title: "Too wide", body: "Your foot slides inside the boot, so cuts and first touches feel loose." },
+  { title: "Blisters", body: "Rubbing at the heel and toes from a shape that was never yours." },
+  { title: "Break-in", body: "Weeks of sore games before a new pair finally feels right." },
+];
+
+const FIT_STEPS = [
+  { title: "Scan", body: "Scan each foot with your phone. The 3D scan reads length, width, arch and heel." },
+  { title: "Match", body: "We match your scan to the boot model and width that fit your feet." },
+  { title: "Fine-tune", body: "An insole fills the last small gaps, so the boot feels right from the first touch." },
+  { title: "Make it yours", body: "Pick your colors, name and number. Then we paint and seal it by hand." },
+];
+
+const PAINT_STEPS = [
+  { title: "Design it", body: "Pick every color and add your name and number." },
   { title: "We build it", body: `We prep, paint and seal each pair by hand. Most orders take ${BUSINESS.turnaround}.` },
-  { title: "Lace up", body: "Meet us locally or get them shipped, then go be the one everybody asks about." },
+  { title: "Lace up", body: "Meet us locally or get them shipped." },
 ];
 
 const PROMISES = [
   {
-    title: "Painted and sealed by hand",
-    body: "Flexible paint made for leather and synthetic uppers.",
-    icon: <path d="M4 20c2.5 0 4-1.5 4-4a2.5 2.5 0 0 0-5 0M8.5 14.5 19 4l1 1L9.5 15.5" />,
+    title: "Matched to your scan",
+    body: "Boot model and width picked from your 3D foot scan.",
+    icon: <><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><path d="M4 12h16" /></>,
   },
   {
     title: `Ready in ${BUSINESS.turnaround}`,
@@ -30,7 +46,7 @@ const PROMISES = [
   },
   {
     title: "Our mistake, our fix",
-    body: "Wrong color or a misspelled name gets redone free.",
+    body: "A wrong design is redone free, and a supplied boot that doesn't fit can be swapped.",
     href: "/returns",
     icon: <path d="M20 6 9 17l-5-5" />,
   },
@@ -45,7 +61,7 @@ const ROSTER = [
 const TEAM_STEPS = [
   "Coach or captain designs one boot for the squad.",
   "Set the number of pairs and check out. The discount applies on its own.",
-  "We email you for each player's size, name and number.",
+  "We get each player's foot scan, name and number.",
   "Pairs come back together, ready for the first whistle.",
 ];
 
@@ -58,23 +74,24 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="stage on-dark overflow-hidden text-chalk">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:pt-16 lg:grid-cols-[1fr_1.15fr] lg:pb-24 lg:pt-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:pt-16 lg:grid-cols-[1fr_1.1fr] lg:pb-24 lg:pt-20">
           <div>
-            <h1 className="display text-[clamp(3.4rem,8.5vw,6.8rem)]">
-              Nobody else on the pitch has your boots
+            <p className="heading text-xl text-gold">3D foot scan + custom boots</p>
+            <h1 className="display mt-3 text-[clamp(3.4rem,8.5vw,6.8rem)]">
+              Boots that fit from day one
             </h1>
             <p className="mt-6 max-w-md text-xl text-chalk/85">
-              Custom soccer cleats, designed by you and hand-finished in New England. Send us your pair or let us supply the boot.
+              Normal boots come in one shape. Your feet don&apos;t. We scan both feet, match you to the boot that fits, then paint it however you want.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/customize" className="btn btn-primary"><span>Design your pair</span></Link>
-              <Link href="/gallery" className="btn btn-ghost !text-chalk hover:!bg-chalk hover:!text-navy"><span>Browse designs</span></Link>
+              <Link href="/customize" className="btn btn-primary"><span>Start your pair</span></Link>
+              <Link href="#fit" className="btn btn-ghost !text-chalk hover:!bg-chalk hover:!text-navy"><span>How the scan works</span></Link>
             </div>
             <p className="mt-8 text-chalk/70">
-              From {money(SEND_IN_PRICE)} with your own boots, or {money(BOOT_TIERS[0].price)} with a new pair.
+              From {money(BOOT_TIERS[0].price)} for a new pair, or {money(SEND_IN_PRICE)} to customize boots you already own.
             </p>
           </div>
-          <HeroCleat />
+          <FootScan />
         </div>
       </section>
 
@@ -98,48 +115,90 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* How it works */}
+      {/* The problem */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
-        <h2 className="display text-5xl md:text-6xl">How it works</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="relative border-t-[6px] border-navy pt-5">
-              <p className="display text-7xl text-buoy" aria-hidden="true">{i + 1}</p>
-              <h3 className="heading mt-2 text-3xl">{step.title}</h3>
-              <p className="mt-2 max-w-xs text-slate">{step.body}</p>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:items-end">
+          <h2 className="display text-5xl md:text-6xl">Normal boots, normal problems</h2>
+          <p className="text-xl text-slate">
+            Most boots are built around one average foot. If yours is narrower, wider, flatter or higher than that, you find out on the field. Cleated starts with your feet instead.
+          </p>
+        </div>
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PROBLEMS.map((p) => (
+            <li key={p.title} className="border-t-[6px] border-buoy bg-white p-6 shadow-[0_0_0_2px_var(--color-navy)]">
+              <h3 className="heading text-3xl">{p.title}</h3>
+              <p className="mt-2 text-slate">{p.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </section>
+
+      {/* How the scan works */}
+      <section id="fit" className="on-dark scroll-mt-28 bg-navy text-chalk">
+        <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+          <h2 className="display text-5xl md:text-6xl">How the scan works</h2>
+          <p className="mt-4 max-w-2xl text-xl text-chalk/80">
+            Four steps from your living room floor to a boot that is ready to play in.
+          </p>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {FIT_STEPS.map((step, i) => (
+              <li key={step.title} className="border-t-[6px] border-gold pt-5">
+                <p className="display text-7xl text-gold" aria-hidden="true">{i + 1}</p>
+                <h3 className="heading mt-2 text-3xl">{step.title}</h3>
+                <p className="mt-2 text-chalk/80">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-12 max-w-2xl border-l-[6px] border-gold pl-5 text-lg text-chalk/85">
+            This is a fit match, not a boot built from scratch. We pick a real boot in the model and width your scan calls for, so it is ready to go when it arrives.
+          </p>
+        </div>
       </section>
 
       {/* Two ways */}
-      <section className="on-dark bg-navy text-chalk">
-        <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
-          <h2 className="display text-5xl md:text-6xl">Two ways to get Cleated</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <article className="flex flex-col bg-deep p-7 ring-2 ring-chalk/15 md:p-9">
-              <h3 className="heading text-4xl text-gold">Send in your pair</h3>
-              <p className="mt-3 text-chalk/85">
-                Already love how your boots fit? Keep them. Mail or hand them over and we turn them into your design.
-              </p>
-              <p className="mt-6"><span className="display text-7xl">{money(SEND_IN_PRICE)}</span></p>
-              <p className="text-chalk/70">per pair, before add-ons</p>
-              <p className="mt-5 text-chalk/85">
-                Order online, then mail them in or hand them over at a local meetup. We email the drop-off details after you order.
-              </p>
-              <Link href="/send-in" className="mt-auto pt-6 font-semibold text-gold underline decoration-2 underline-offset-4 hover:text-chalk">How sending in works</Link>
-            </article>
-            <article className="flex flex-col bg-deep p-7 ring-2 ring-chalk/15 md:p-9">
-              <h3 className="heading text-4xl text-gold">We supply the boot</h3>
-              <p className="mt-3 text-chalk/85">
-                Choose a tier and a size. We source a brand-new boot and customize it before it ever touches grass.
-              </p>
-              <p className="mt-6"><span className="display text-7xl">From {money(BOOT_TIERS[0].price)}</span></p>
-              <p className="text-chalk/70">boot and custom work included</p>
-              <p className="mt-5 text-chalk/85">Not sure of your size in US, UK or EU? The size guide converts it and covers fit.</p>
-              <Link href="/sizing" className="mt-auto pt-6 font-semibold text-gold underline decoration-2 underline-offset-4 hover:text-chalk">Check the size guide</Link>
-            </article>
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
+        <h2 className="display text-5xl md:text-6xl">Two ways to get Cleated</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <article className="panel flex flex-col p-7 md:p-9">
+            <h3 className="heading text-4xl text-buoy">New boot, matched to you</h3>
+            <p className="mt-3 text-slate">
+              Scan your feet and we pick a brand-new boot in the model and width that fit, then customize it before it ever touches grass.
+            </p>
+            <p className="mt-6"><span className="display text-7xl">From {money(BOOT_TIERS[0].price)}</span></p>
+            <p className="text-slate">boot and custom work included</p>
+            <Link href="/sizing" className="link mt-auto inline-block pt-6">Check the size guide</Link>
+          </article>
+          <article className="panel flex flex-col p-7 md:p-9">
+            <h3 className="heading text-4xl text-buoy">Send in your pair</h3>
+            <p className="mt-3 text-slate">
+              Already have boots that fit? Keep them. Mail or hand them over and we turn them into your design. No scan needed.
+            </p>
+            <p className="mt-6"><span className="display text-7xl">{money(SEND_IN_PRICE)}</span></p>
+            <p className="text-slate">per pair, before add-ons</p>
+            <Link href="/send-in" className="link mt-auto inline-block pt-6">How sending in works</Link>
+          </article>
+        </div>
+      </section>
+
+      {/* Then make it yours */}
+      <section className="stage on-dark overflow-hidden text-chalk">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:py-24 lg:grid-cols-[1fr_1.15fr]">
+          <div>
+            <p className="heading text-xl text-gold">Fit first, then the fun part</p>
+            <h2 className="display mt-3 text-5xl md:text-6xl">Nobody else on the pitch has your boots</h2>
+            <p className="mt-5 max-w-md text-xl text-chalk/85">
+              Once the fit is right, the look is all yours. Try a colorway and your number here, or open the full designer.
+            </p>
+            <ol className="mt-8 space-y-4">
+              {PAINT_STEPS.map((s, i) => (
+                <li key={s.title} className="flex gap-4">
+                  <span className="display w-7 shrink-0 text-4xl leading-none text-buoy" aria-hidden="true">{i + 1}</span>
+                  <span><span className="heading text-2xl">{s.title}</span><span className="block text-chalk/75">{s.body}</span></span>
+                </li>
+              ))}
+            </ol>
           </div>
+          <HeroCleat />
         </div>
       </section>
 
@@ -221,7 +280,7 @@ export default function Home() {
           <div>
             <h2 className="display text-5xl md:text-6xl">Whole squad, one look</h2>
             <p className="mt-4 max-w-lg text-xl text-deep">
-              Club, high school and town teams get one design with every player&apos;s own name, number and size.
+              Club, high school and town teams get one design, with every player&apos;s boots matched to their own feet and their own name and number.
             </p>
             <ul className="mt-8 flex flex-wrap gap-4">
               {teamTiers.map((d) => (
@@ -258,7 +317,7 @@ export default function Home() {
           <h2 className="display text-5xl md:text-6xl">Why we started Cleated</h2>
           <div className="space-y-5 text-xl">
             <p>
-              Every team in the league buys from the same few boot releases, so half the field ends up wearing the same pair. Cleated New England exists so yours look like nobody else&apos;s.
+              Most players put up with boots that pinch, slip or give them blisters, because boots come in one shape and feet don&apos;t. Cleated New England starts with a 3D scan of your feet so your boots fit from day one, then makes them look like nobody else&apos;s.
             </p>
             <p className="border-l-[6px] border-buoy pl-5 text-slate">
               <span className="font-semibold text-navy">Our mission:</span> {MISSION}
@@ -304,10 +363,10 @@ export default function Home() {
       <section className="stage on-dark text-chalk">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 px-5 py-16 md:py-20">
           <div className="max-w-2xl">
-            <h2 className="display text-5xl md:text-7xl">Your colors. Your number.</h2>
-            <p className="mt-4 text-xl text-chalk/80">Build your pair in the designer and see the price as you go. Checkout here is a demo, so nothing is charged.</p>
+            <h2 className="display text-5xl md:text-7xl">Your fit. Your colors.</h2>
+            <p className="mt-4 text-xl text-chalk/80">Start a pair in the designer and see the price as you go. Checkout here is a demo, so nothing is charged.</p>
           </div>
-          <Link href="/customize" className="btn btn-primary !text-2xl"><span>Design your pair</span></Link>
+          <Link href="/customize" className="btn btn-primary !text-2xl"><span>Start your pair</span></Link>
         </div>
       </section>
     </>

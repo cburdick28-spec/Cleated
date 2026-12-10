@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 import DemoBanner from "@/components/DemoBanner";
 
 const description =
-  "Custom soccer cleats, designed by you and hand-finished in New England. Serving players and teams across New England, New York and New Jersey.";
+  "Soccer boots that fit from day one. We 3D-scan your feet, match you to the boot and width that fit, then customize it by hand. Serving New England, New York and New Jersey.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cleated.vercel.app"),
