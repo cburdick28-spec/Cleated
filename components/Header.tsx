@@ -75,12 +75,11 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <Link
-            href="/customize"
-            className="btn btn-primary hidden !px-4 !py-2 !text-lg lg:inline-flex"
-          >
-            <span>Design yours</span>
-          </Link>
+          <span className="hidden lg:block">
+            <Link href="/customize" className="btn btn-primary !px-4 !py-2 !text-lg">
+              <span>Design yours</span>
+            </Link>
+          </span>
           <Link
             href="/cart"
             className="relative flex h-11 w-11 items-center justify-center bg-navy text-chalk transition-colors hover:bg-deep"
