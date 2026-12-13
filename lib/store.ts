@@ -2,22 +2,25 @@
 
 import { useSyncExternalStore } from "react";
 import type { CartItem } from "./pricing";
-import type { Delivery } from "./config";
+import { PROMO, type Delivery } from "./config";
+import { promoOpen } from "./pricing";
 
 export type Order = {
   number: string;
   placedAt: string;
   items: CartItem[];
   contact: { name: string; email: string; delivery: Delivery; address: string };
-  totals: { pairs: number; subtotal: number; percent: number; discount: number; shipping: number; total: number };
+  totals: { pairs: number; subtotal: number; promo?: number; promoCode?: string | null; percent: number; discount: number; shipping: number; total: number };
 };
 
 const CART_KEY = "cleated-cart";
 const ORDER_KEY = "cleated-last-order";
+const PROMO_KEY = "cleated-promo";
 const EMPTY: CartItem[] = [];
 
 let cart: CartItem[] = EMPTY;
 let order: Order | null = null;
+let promo: string | null = null;
 let loaded = false;
 const listeners = new Set<() => void>();
 
@@ -44,6 +47,8 @@ function load() {
   const saved = read<CartItem[]>(CART_KEY, EMPTY);
   cart = Array.isArray(saved) ? saved : EMPTY;
   order = read<Order | null>(ORDER_KEY, null);
+  const savedPromo = read<string | null>(PROMO_KEY, null);
+  promo = savedPromo === PROMO.code && promoOpen() ? savedPromo : null;
 }
 
 function emit() {
@@ -79,9 +84,44 @@ export const cartActions = {
     const now = new Date();
     order = { ...details, number: `CNE-${now.getTime().toString().slice(-6)}`, placedAt: now.toISOString() };
     write(ORDER_KEY, order);
+    promo = null;
+    write(PROMO_KEY, null);
     setCart(EMPTY);
   },
 };
+
+export type PromoResult = { ok: boolean; message: string };
+
+export const promoActions = {
+  apply(raw: string): PromoResult {
+    load();
+    const code = raw.trim().toUpperCase();
+    if (!code) return { ok: false, message: "Type a code first." };
+    if (code !== PROMO.code) return { ok: false, message: `We don't recognize ${code}. Check the spelling and try again.` };
+    if (!promoOpen()) return { ok: false, message: `${PROMO.code} ended on ${PROMO.endsLabel}.` };
+    promo = code;
+    write(PROMO_KEY, promo);
+    emit();
+    return { ok: true, message: `${PROMO.code} is on: ${PROMO.perk.toLowerCase()} on every new boot matched to your scan.` };
+  },
+  clear() {
+    load();
+    promo = null;
+    write(PROMO_KEY, null);
+    emit();
+  },
+};
+
+export function usePromo(): string | null {
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      load();
+      return promo;
+    },
+    () => null,
+  );
+}
 
 export function useCart(): CartItem[] {
   return useSyncExternalStore(

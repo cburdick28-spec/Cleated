@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Cleat from "./Cleat";
 import { ADDONS, BOOT_TIERS, BUSINESS, DEFAULT_COLORS, DESIGNS, GROUNDS, PALETTE, PARTS, SEND_IN_PRICE, SIZES, type CleatColors, type GroundId, type Mode, type TierId } from "@/lib/config";
-import { money, priceLines, teamDiscountPercent, type CartItem } from "@/lib/pricing";
-import { cartActions } from "@/lib/store";
+import { money, priceLines, promoPerPair, teamDiscountPercent, type CartItem } from "@/lib/pricing";
+import { cartActions, usePromo } from "@/lib/store";
 
 function Choice({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -52,8 +52,10 @@ export default function Customizer({ presetId, startNumber = "" }: { presetId?: 
   const draft = { mode, tier, name, number, artwork, rush };
   const lines = priceLines(draft);
   const unit = lines.reduce((s, l) => s + l.amount, 0);
+  const promo = usePromo();
+  const promoOff = promo ? promoPerPair(draft) : 0;
   const percent = teamDiscountPercent(qty);
-  const total = unit * qty * (1 - percent / 100);
+  const total = (unit - promoOff) * qty * (1 - percent / 100);
 
   function addToCart() {
     if (!size) {
@@ -117,10 +119,16 @@ export default function Customizer({ presetId, startNumber = "" }: { presetId?: 
                   <span>{money(unit * qty)}</span>
                 </li>
               )}
+              {promoOff > 0 && (
+                <li className="flex justify-between gap-4 font-semibold text-turf">
+                  <span>{promo}: free name and number</span>
+                  <span>-{money(promoOff * qty)}</span>
+                </li>
+              )}
               {percent > 0 && (
                 <li className="flex justify-between gap-4 font-semibold text-turf">
                   <span>Team discount ({percent}%)</span>
-                  <span>-{money(unit * qty * percent / 100)}</span>
+                  <span>-{money((unit - promoOff) * qty * percent / 100)}</span>
                 </li>
               )}
             </ul>

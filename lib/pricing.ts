@@ -1,4 +1,4 @@
-import { ADDONS, BOOT_TIERS, SEND_IN_PRICE, TEAM_DISCOUNTS, type CleatColors, type GroundId, type Mode, type TierId } from "./config";
+import { ADDONS, BOOT_TIERS, PROMO, SEND_IN_PRICE, TEAM_DISCOUNTS, type CleatColors, type GroundId, type Mode, type TierId } from "./config";
 
 export type CartItem = {
   id: string;
@@ -40,13 +40,26 @@ export function teamDiscountPercent(pairs: number): number {
   return TEAM_DISCOUNTS.find((d) => pairs >= d.minPairs)?.percent ?? 0;
 }
 
-export function cartTotals(items: CartItem[], shipping = 0) {
+// True while the campaign code is running.
+export function promoOpen(now = new Date()): boolean {
+  return now.getTime() < new Date(PROMO.endsAt).getTime();
+}
+
+// What the campaign code takes off one pair: the name and number add-on, on new boots we supply.
+export function promoPerPair(item: Pick<CartItem, "mode" | "name" | "number">): number {
+  if (item.mode !== "supplied") return 0;
+  return item.name.trim() || item.number.trim() ? ADDONS.nameNumber.price : 0;
+}
+
+export function cartTotals(items: CartItem[], shipping = 0, promoCode: string | null = null) {
   const pairs = items.reduce((n, i) => n + i.qty, 0);
   const subtotal = items.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
+  const promo = promoCode ? items.reduce((sum, i) => sum + promoPerPair(i) * i.qty, 0) : 0;
   const percent = teamDiscountPercent(pairs);
-  const discount = Math.round(subtotal * percent) / 100;
-  const total = subtotal - discount + (pairs > 0 ? shipping : 0);
-  return { pairs, subtotal, percent, discount, shipping: pairs > 0 ? shipping : 0, total };
+  // The team discount applies to what is left after the code.
+  const discount = Math.round((subtotal - promo) * percent) / 100;
+  const total = subtotal - promo - discount + (pairs > 0 ? shipping : 0);
+  return { pairs, subtotal, promo, promoCode: promo > 0 ? promoCode : null, percent, discount, shipping: pairs > 0 ? shipping : 0, total };
 }
 
 export function money(n: number): string {

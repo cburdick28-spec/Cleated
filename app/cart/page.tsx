@@ -5,12 +5,14 @@ import Cleat from "@/components/Cleat";
 import { itemDetails, itemTitle } from "@/components/ItemSummary";
 import { TEAM_DISCOUNTS } from "@/lib/config";
 import { cartTotals, money, unitPrice } from "@/lib/pricing";
-import { cartActions, useCart, useHydrated } from "@/lib/store";
+import { cartActions, useCart, useHydrated, usePromo } from "@/lib/store";
+import PromoField from "@/components/PromoField";
 
 export default function CartPage() {
   const items = useCart();
   const hydrated = useHydrated();
-  const totals = cartTotals(items);
+  const promo = usePromo();
+  const totals = cartTotals(items, 0, promo);
   const nextTier = [...TEAM_DISCOUNTS].reverse().find((d) => totals.pairs < d.minPairs);
 
   return (
@@ -56,6 +58,9 @@ export default function CartPage() {
             <h2 className="heading text-3xl">Summary</h2>
             <dl className="mt-4 space-y-2">
               <div className="flex justify-between"><dt>{totals.pairs} {totals.pairs === 1 ? "pair" : "pairs"}</dt><dd className="font-semibold">{money(totals.subtotal)}</dd></div>
+              {totals.promo > 0 && (
+                <div className="flex justify-between font-semibold text-turf"><dt>{totals.promoCode}: free name and number</dt><dd>-{money(totals.promo)}</dd></div>
+              )}
               {totals.percent > 0 && (
                 <div className="flex justify-between font-semibold text-turf"><dt>Team discount ({totals.percent}%)</dt><dd>-{money(totals.discount)}</dd></div>
               )}
@@ -65,6 +70,10 @@ export default function CartPage() {
               <span className="heading text-2xl">Total</span>
               <span className="display text-5xl">{money(totals.total)}</span>
             </p>
+            <PromoField />
+            {promo && totals.promo === 0 && (
+              <p className="mt-2 text-sm text-slate">The code takes the name and number off new boots we match to your scan. Add a name or number to a supplied pair to use it.</p>
+            )}
             {nextTier && totals.pairs >= 5 && (
               <p className="mt-3 bg-gold/40 p-3 text-sm font-medium">
                 Add {nextTier.minPairs - totals.pairs} more {nextTier.minPairs - totals.pairs === 1 ? "pair" : "pairs"} to save {nextTier.percent}% on the whole order.

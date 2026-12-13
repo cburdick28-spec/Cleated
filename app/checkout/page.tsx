@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { itemDetails, itemTitle } from "@/components/ItemSummary";
 import { BUSINESS, PAYMENTS_LIVE, SHIPPING, type Delivery } from "@/lib/config";
 import { cartTotals, money, unitPrice } from "@/lib/pricing";
-import { cartActions, useCart, useHydrated } from "@/lib/store";
+import { cartActions, useCart, useHydrated, usePromo } from "@/lib/store";
 
 export default function CheckoutPage() {
   const items = useCart();
@@ -14,7 +14,8 @@ export default function CheckoutPage() {
   const router = useRouter();
   const [delivery, setDelivery] = useState<Delivery>("meetup");
   const [placing, setPlacing] = useState(false);
-  const totals = cartTotals(items, SHIPPING[delivery].price);
+  const promo = usePromo();
+  const totals = cartTotals(items, SHIPPING[delivery].price, promo);
 
   function placeOrder(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -113,6 +114,7 @@ export default function CheckoutPage() {
           </ul>
           <dl className="mt-4 space-y-2 border-t-2 border-fog pt-3">
             <div className="flex justify-between"><dt>Subtotal</dt><dd>{money(totals.subtotal)}</dd></div>
+            {totals.promo > 0 && <div className="flex justify-between font-semibold text-turf"><dt>{totals.promoCode}: free name and number</dt><dd>-{money(totals.promo)}</dd></div>}
             {totals.percent > 0 && <div className="flex justify-between font-semibold text-turf"><dt>Team discount ({totals.percent}%)</dt><dd>-{money(totals.discount)}</dd></div>}
             <div className="flex justify-between"><dt>{SHIPPING[delivery].label}</dt><dd>{totals.shipping ? money(totals.shipping) : "Free"}</dd></div>
           </dl>

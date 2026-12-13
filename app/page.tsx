@@ -3,7 +3,7 @@ import Cleat from "@/components/Cleat";
 import HeroCleat from "@/components/HeroCleat";
 import FootScan from "@/components/FootScan";
 import DesignCard from "@/components/DesignCard";
-import { ADDONS, BOOT_TIERS, BUSINESS, DESIGNS, SEND_IN_PRICE, SHIPPING, TEAM_DISCOUNTS } from "@/lib/config";
+import { ADDONS, BOOT_TIERS, BUSINESS, DESIGNS, PROMO, SEND_IN_PRICE, SHIPPING, TEAM_DISCOUNTS } from "@/lib/config";
 import { FAQ, MISSION } from "@/lib/content";
 import { money } from "@/lib/pricing";
 
@@ -90,6 +90,10 @@ export default function Home() {
             <p className="mt-8 text-chalk/70">
               From {money(BOOT_TIERS[0].price)} for a new pair, or {money(SEND_IN_PRICE)} to customize boots you already own.
             </p>
+            <Link href="/kickoff" className="mt-5 inline-flex items-center gap-3 border-l-[6px] border-gold bg-chalk/10 py-2 pl-4 pr-5 font-semibold text-chalk hover:bg-chalk/15">
+              <span><span className="text-gold">{PROMO.campaign}:</span> free name and number with code {PROMO.code}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
           <FootScan />
         </div>

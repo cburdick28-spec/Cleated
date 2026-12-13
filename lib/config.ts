@@ -150,3 +150,14 @@ export const DESIGNS: { id: string; name: string; story: string; colors: CleatCo
 ];
 
 export const DEFAULT_COLORS: CleatColors = DESIGNS[0].colors;
+
+// Spring campaign "Fit Before Kickoff": the code takes the name and number
+// add-on off every new boot we match to a scan. Send-in orders are not included.
+export const PROMO = {
+  code: "KICKOFF",
+  campaign: "Fit Before Kickoff",
+  perk: "Free name and number",
+  endsLabel: "February 28, 2027",
+  // The code stops working at the end of February 28 in New England (Eastern time).
+  endsAt: "2027-03-01T05:00:00Z",
+};

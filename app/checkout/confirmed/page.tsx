@@ -51,6 +51,7 @@ export default function ConfirmedPage() {
 
       <dl className="mt-6 max-w-sm space-y-2">
         <div className="flex justify-between"><dt>Subtotal</dt><dd>{money(order.totals.subtotal)}</dd></div>
+        {!!order.totals.promo && <div className="flex justify-between font-semibold text-turf"><dt>{order.totals.promoCode}: free name and number</dt><dd>-{money(order.totals.promo)}</dd></div>}
         {order.totals.percent > 0 && <div className="flex justify-between font-semibold text-turf"><dt>Team discount ({order.totals.percent}%)</dt><dd>-{money(order.totals.discount)}</dd></div>}
         <div className="flex justify-between"><dt>{SHIPPING[order.contact.delivery].label}</dt><dd>{order.totals.shipping ? money(order.totals.shipping) : "Free"}</dd></div>
         <div className="flex items-baseline justify-between border-t-2 border-navy pt-2"><dt className="heading text-2xl">Total</dt><dd className="display text-4xl">{money(order.totals.total)}</dd></div>
